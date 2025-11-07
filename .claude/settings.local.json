@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/pip install:*)",
+      "Bash(venv/Scripts/django-admin startproject config .)",
+      "Bash(venv/Scripts/python manage.py startapp:*)",
+      "Bash(npm install:*)",
+      "Bash(venv/Scripts/python manage.py makemigrations:*)",
+      "Bash(echo:*)",
+      "Bash(static/dist/.gitkeep)",
+      "Bash(venv/Scripts/python:*)",
+      "Bash(robocopy:*)",
+      "Bash(dir:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_vite',
     'inertia',
     'core',
     'products',
@@ -102,10 +103,28 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',                           # ← ton dossier statique actuel
+    BASE_DIR.parent / 'frontend' / 'dist',         # ← dossier du build Vite
+]
 
 # Inertia configuration
 INERTIA_LAYOUT = 'base.html'
+
+# Django-Vite configuration
+DJANGO_VITE_DEV_MODE = DEBUG
+
+DJANGO_VITE = {
+    "default": {
+        "dev_mode": DJANGO_VITE_DEV_MODE,
+        "dev_server_host": "localhost",
+        "dev_server_port": 5173,
+        "dev_server_protocol": "http",
+        "manifest_path": BASE_DIR / "static" / "dist" / ".vite" / "manifest.json",
+    }
+}
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

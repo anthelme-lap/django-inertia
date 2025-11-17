@@ -4,21 +4,21 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  root: './frontend',
-  base: '/',
+  root: resolve(__dirname, 'frontend'),
+  base: '/static/dist/',
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, './frontend/src'),
+    },
+  },
   build: {
-    outDir: '../backend/static/dist',
-    manifest: true,
+    outDir: resolve(__dirname, 'frontend/dist'),
+    manifest: '.vite/manifest.json',
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: resolve('./frontend/src/main.jsx'),
+        main: resolve(__dirname, 'frontend/src/main.jsx'),
       },
-      output: {
-        entryFileNames: 'assets/[name].js',
-        chunkFileNames: 'assets/[name].js',
-        assetFileNames: 'assets/[name].[ext]'
-      }
     },
   },
   server: {
@@ -26,5 +26,6 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     cors: true,
+    origin: 'http://localhost:5173',
   },
 })
